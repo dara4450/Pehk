@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pehk ✦</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 30%, #172c70 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 65%, #30216d 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 100%, #102d62 0%, transparent 55%),
+    #030817;
+  color: white;
+  font-family: Georgia, serif;
+}
+
+/* Galaxy */
+.galaxy {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 35% 40%, #243f9a35, transparent 35%),
+    radial-gradient(ellipse at 75% 25%, #6550d52a, transparent 35%),
+    radial-gradient(ellipse at 60% 80%, #1b76bc25, transparent 40%);
+}
+
+.nebula {
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: .22;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.n1 {
+  background: #285dff;
+  top: -230px;
+  left: -150px;
+}
+
+.n2 {
+  background: #6544db;
+  bottom: -250px;
+  right: -150px;
+  animation-delay: -7s;
+}
+
+.n3 {
+  background: #368de9;
+  top: 40%;
+  left: 40%;
+  width: 300px;
+  height: 300px;
+  animation-delay: -3s;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(70px, -40px) scale(1.25); }
+}
+
+/* Background stars */
+.sky-star {
+  position: absolute;
+  background: #c8e5ff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #75baff, 0 0 15px #537bff;
+  animation: twinkle 3s infinite ease-in-out alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .25; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.4); }
+}
+
+/* Text stars */
+.star {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%,
+    68% 57%, 79% 94%, 50% 72%,
+    21% 94%, 32% 57%, 2% 35%,
+    39% 35%
+  );
+  background: linear-gradient(145deg, #b9e9ff, #718cff 55%, #b99cff);
+  filter: drop-shadow(0 0 15px #6b9cff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float 6s ease-in-out infinite;
+}
+
+.star-content {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transform: rotate(-12deg);
+}
+
+.star-content span {
+  display: block;
+  white-space: nowrap;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: bold;
+  color: #07183f;
+  text-shadow: 0 0 3px #e4f4ff;
+}
+
+.star.one {
+  top: 12%;
+  left: 12%;
+  width: 190px;
+  height: 190px;
+}
+
+.star.two {
+  top: 22%;
+  right: 12%;
+  width: 160px;
+  height: 160px;
+  background: linear-gradient(140deg, #e0d6ff, #8887ff, #75caff);
+  animation-delay: -2s;
+}
+
+.star.three {
+  bottom: 19%;
+  left: 35%;
+  width: 180px;
+  height: 180px;
+  animation-delay: -4s;
+}
+
+.star.four {
+  bottom: 13%;
+  right: 9%;
+  width: 115px;
+  height: 115px;
+  animation-delay: -1s;
+}
+
+.star.four .star-content span {
+  font-size: 8px;
+  line-height: 10px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-17px) rotate(5deg); }
+}
+
+/* Shooting stars */
+.shooting-star {
+  position: absolute;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d6edff, transparent);
+  transform: rotate(-35deg);
+  animation: shoot 5s linear infinite;
+  opacity: 0;
+}
+
+.s1 { top: 20%; left: 65%; animation-delay: 1s; }
+.s2 { top: 60%; left: 15%; animation-delay: 3s; }
+
+@keyframes shoot {
+  0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
+  10% { opacity: 1; }
+  30% { transform: translate(-220px, 150px) rotate(-35deg); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Planet */
+.planet {
+  position: absolute;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  top: 54%;
+  left: 10%;
+  background: radial-gradient(circle at 30% 30%, #b5d9ff, #526bc0 45%, #171c54 80%);
+  box-shadow: 0 0 35px #4779ff77;
+}
+
+.planet::after {
+  content: "";
+  position: absolute;
+  width: 145px;
+  height: 35px;
+  border: 3px solid #a8c9ff99;
+  border-radius: 50%;
+  top: 32px;
+  left: -25px;
+  transform: rotate(-25deg);
+}
+
+/* Footer */
+footer {
+  position: fixed;
+  bottom: 22px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  padding: 10px;
+  color: #c5d8ff;
+  font-size: clamp(13px, 3vw, 19px);
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px #719aff, 0 0 25px #625bff;
+  z-index: 10;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .star.one {
+    top: 13%;
+    left: 3%;
+    width: 155px;
+    height: 155px;
+  }
+
+  .star.two {
+    top: 25%;
+    right: 2%;
+    width: 135px;
+    height: 135px;
+  }
+
+  .star.three {
+    bottom: 23%;
+    left: 23%;
+    width: 155px;
+    height: 155px;
+  }
+
+  .star.four {
+    bottom: 17%;
+    right: 3%;
+    width: 100px;
+    height: 100px;
+  }
+
+  .planet {
+    width: 65px;
+    height: 65px;
+    top: 57%;
+    left: 4%;
+  }
+
+  .planet::after {
+    width: 100px;
+    height: 25px;
+    top: 22px;
+    left: -18px;
+  }
+
+  footer {
+    bottom: 13px;
+    letter-spacing: .3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="galaxy">
+  <div class="nebula n1"></div>
+  <div class="nebula n2"></div>
+  <div class="nebula n3"></div>
+
+  <div class="planet"></div>
+
+  <div class="shooting-star s1"></div>
+  <div class="shooting-star s2"></div>
+
+  <div class="star one">
+    <div class="star-content" id="love"></div>
+  </div>
+
+  <div class="star two">
+    <div class="star-content" id="beautiful"></div>
+  </div>
+
+  <div class="star three">
+    <div class="star-content" id="love2"></div>
+  </div>
+
+  <div class="star four">
+    <div class="star-content" id="beautiful2"></div>
+  </div>
+</div>
+
+<footer>
+  Somewhere in this universe, you're my favorite star.
+</footer>
+
+<script>
+// Create text patterns inside the stars
+function fillStar(id, phrase, lines) {
+  const element = document.getElementById(id);
+
+  for (let i = 0; i < lines; i++) {
+    const line = document.createElement("span");
+    line.textContent = (phrase + "  ").repeat(5);
+    element.appendChild(line);
+  }
+}
+
+fillStar("love", "I love you", 13);
+fillStar("beautiful", "You're beautiful", 11);
+fillStar("love2", "I love you", 13);
+fillStar("beautiful2", "You're beautiful", 9);
+
+// Random background stars
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement("div");
+  star.className = "sky-star";
+
+  const size = Math.random() * 2.5 + 1;
+
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 4 + "s";
+
+  document.querySelector(".galaxy").appendChild(star);
+}
+</script>
+
+</body>
+</html>
